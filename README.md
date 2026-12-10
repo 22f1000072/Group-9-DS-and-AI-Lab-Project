@@ -8,7 +8,7 @@ writes the interviewer's own **glossary** of names and terms correctly into the 
 
 | | |
 | :---- | :---- |
-| **Deployment** | local web app, `http://127.0.0.1:7862` after the quick start below; no public hosting (reasons in [Deployment](#deployment)) |
+| **Deployment** | **online demo: [https://huggingface.co/spaces/ChemYukti/clearscribe](https://huggingface.co/spaces/ChemYukti/clearscribe)** (Hugging Face Space); full app locally at `http://127.0.0.1:7862` after the quick start below (see [Deployment](#deployment)) |
 | **Models** | 6 trained models on Hugging Face; the app uses [kumargulshan/wav2vec2-base-ls960-noise-robust](https://huggingface.co/kumargulshan/wav2vec2-base-ls960-noise-robust) |
 | **Documentation** | [overview](docs/overview.md) · [technical documentation](docs/technical_doc.md) · [user guide](docs/user_guide.md) · [API](docs/api_doc.md) · [licences](docs/licenses.md) · [reproducibility check](REPRODUCIBILITY.md) |
 | **Reports** | [final report](final/final_report.md) · [milestone reports](#milestone-reports) · [contribution log](WORKLOG.md) |
@@ -17,12 +17,12 @@ writes the interviewer's own **glossary** of names and terms correctly into the 
 
 ## Quick start
 
-Linux, Python 3.14, about 3 GB of disk, no GPU needed. A C++ compiler, CMake and Boost headers are needed to build `kenlm`.
+Linux, Python 3.14, about 3 GB of disk, no GPU needed. A C++ compiler, CMake and Boost headers are needed to build `kenlm` (`make install` does it with `scripts/install_kenlm.sh`).
 
 ```bash
 git clone https://github.com/22f1000072/Group-9-DS-and-AI-Lab-Project.git && cd Group-9-DS-and-AI-Lab-Project
 python3.14 -m venv ../venvs/group9-asr && source ../venvs/group9-asr/bin/activate   # venv OUTSIDE the repository
-make install            # = pip install -r requirements.txt; pyctcdecode --no-deps; app extras; pytest
+make install            # kenlm build (scripts/install_kenlm.sh), requirements.txt, pyctcdecode --no-deps, app extras, pytest
 export PYTHONPATH=$PWD/src
 python app/setup_assets.py      # once: 3-gram LM (OpenSLR) + model (Hugging Face), about 2 min
 python app/app.py               # open http://127.0.0.1:7862
@@ -191,13 +191,15 @@ verification record: [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
 | Method | **local deployment** (virtual environment) on the group's server or any Linux machine |
 | Port / endpoints | 7862: web UI and Gradio HTTP API (`/upload_run`, `/export`, `/glossary_info`, …) — see [docs/api_doc.md](docs/api_doc.md) |
 | Other entry points | `scripts/transcribe.py` (command line, no web UI) |
-| Public link | optional, temporary: `APP_SHARE=1 python app/app.py` (temporary gradio.live link) |
+| **Online demo** | **[https://huggingface.co/spaces/ChemYukti/clearscribe](https://huggingface.co/spaces/ChemYukti/clearscribe)**: Hugging Face Space hosted by Parashmani Datta; same model (B960_rev), decoded without the KenLM language model |
+| Temporary public link | optional: `APP_SHARE=1 python app/app.py` (gradio.live link) |
 | Docker | `app/Dockerfile` (CPU): `docker build -f app/Dockerfile -t g9-asr .` and `docker run -p 7862:7862 g9-asr`; not built by us (no Docker permission on the project server) |
 
-**Why no permanent public deployment:** the app needs the KenLM C++ build, about 2 GB of memory and a 1-minute LM
-load, which exceed the smallest free tiers (for example a free CPU Hugging Face Space); a reliable host with HTTPS (needed for
-the microphone) would be paid. We therefore provide local deployment with tested instructions, a Dockerfile and a
-temporary public link for demonstrations. **Limitations:** first start downloads about 500 MB and loads the LM in about
+**Online demo and local app:** the online demo at https://huggingface.co/spaces/ChemYukti/clearscribe runs on Hugging Face Spaces and needs no installation. It
+uses the same model but decodes without the KenLM language model, so its accuracy is that of the model alone (greedy
+4.63 / 9.95 % WER on test-clean / test-other); all evaluated results in this repository are for the full app in `app/`,
+which runs locally with the tested instructions above. Hosting the full app (Gradio or Docker Space) on Hugging Face
+requires a PRO subscription. **Limitations:** first start downloads about 500 MB and loads the LM in about
 1 minute; CPU processing takes about a quarter of the audio's duration; the free LLM tier allows 50 requests per day.
 
 ## Project structure

@@ -1,0 +1,11 @@
+[2026-12-10 22:01:17] stage quick: start
+Traceback (most recent call last):
+  File "/home/user1/DSAI/verify_repro/Group-9-DS-and-AI-Lab-Project/app/setup_assets.py", line 16, in <module>
+    from core.bridge import DETECTORS, HUB_MODEL, LMS  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user1/DSAI/verify_repro/Group-9-DS-and-AI-Lab-Project/app/core/bridge.py", line 16, in <module>
+    from group9_ds_ai_lab.assistant.engine import DETECTORS, HUB_MODEL, LMS, Assistant, load_audio  # noqa: E402,F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user1/DSAI/verify_repro/Group-9-DS-and-AI-Lab-Project/src/group9_ds_ai_lab/assistant/engine.py", line 18, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'

@@ -25,8 +25,7 @@ stamp() { echo "[$(date '+%F %T')] $*"; }
 
 stage_quick() {
   python app/setup_assets.py
-  python -m pytest -q novelty/interview_glossary/tests novelty/interview_glossary_v2/tests tests || \
-    echo "NOTE: tests/test_shapes.py data checks fail until the datasets are downloaded (stage 'data')."
+  python -m pytest -q -rs novelty/interview_glossary/tests novelty/interview_glossary_v2/tests tests   # data checks skip without data
   python scripts/transcribe.py app/examples/librispeech_white_noise_5dB.flac --out out_example
   echo "Compare out_example/librispeech_white_noise_5dB.txt with REPRODUCIBILITY.md (quick check)."
 }

@@ -3,7 +3,7 @@
 This page was the reproducibility plan of Milestones 1–2. The current, tested instructions are:
 
 * [REPRODUCIBILITY.md](../REPRODUCIBILITY.md): key results to reproduce, expected values, the fresh-copy check and the
-  team member's independent verification;
+  verification record;
 * [technical_doc.md §8](technical_doc.md#8-reproducibility): the one-script pipeline (`scripts/run_pipeline.sh`),
   stage by stage, with times;
 * [README quick start](../README.md#quick-start).
@@ -23,7 +23,7 @@ All versions are pinned in [`requirements.txt`](../requirements.txt) (training, 
 - **gradio:** 6.32.0
 
 `pyctcdecode` declares `numpy<2` but works with numpy 2.5.5, so it is installed with `--no-deps`. `kenlm` is built
-from source (C++ compiler, CMake, Boost; on Python 3.14 regenerate `python/kenlm.cpp` with Cython first).
+from source by `scripts/install_kenlm.sh` (it regenerates `python/kenlm.cpp` with Cython for Python 3.14).
 
 ## Fixed seeds and splits
 

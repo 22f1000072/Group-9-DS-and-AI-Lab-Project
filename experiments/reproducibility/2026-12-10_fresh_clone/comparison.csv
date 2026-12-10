@@ -1,0 +1,33 @@
+check,reported,reproduced,match,note
+K1 example transcript (scripts/transcribe.py),text in REPRODUCIBILITY.md §3,identical,yes,
+K2 unit tests (after preprocessing),19 + 2 data checks,"19 passed, 2 failed",yes,"the 2 failures look for data/splits/, which no pipeline step creates (issue 3)"
+preprocess: total_utts,292367,292367,yes,
+preprocess: test_condition_rows,94503,94503,yes,
+preprocess: valid_eval_rows,4000,4000,yes,
+preprocess: test_conditions.csv (seeded noise conditions),file used for the reported results,byte-identical,yes,
+preprocess: valid_eval.csv (seeded noise conditions),file used for the reported results,byte-identical,yes,
+"greedy WER, all 34 conditions, B960_rev (Hugging Face model)",experiments/results/B960_rev/summary.csv,max |diff| = 0.0000 pts,yes,
+  B960_rev wer_test.clean_clean,4.63 %,4.63 %,yes,
+  B960_rev wer_test.other_clean,9.95 %,9.95 %,yes,
+  B960_rev wer_esc50_0_5dB,15.39 %,15.39 %,yes,
+"greedy WER, all 34 conditions, B_noisy (Hugging Face model)",experiments/results/B_noisy/summary.csv,max |diff| = 0.0000 pts,yes,
+  B_noisy wer_test.clean_clean,6.19 %,6.19 %,yes,
+  B_noisy wer_test.other_clean,13.08 %,13.08 %,yes,
+  B_noisy wer_esc50_0_5dB,20.12 %,20.12 %,yes,
+"greedy WER, all 34 conditions, A_clean (Hugging Face model)",experiments/results/A_clean/summary.csv,max |diff| = 0.0000 pts,yes,
+  A_clean wer_test.clean_clean,5.85 %,5.85 %,yes,
+  A_clean wer_test.other_clean,13.03 %,13.03 %,yes,
+  A_clean wer_esc50_0_5dB,38.29 %,38.29 %,yes,
+"O2: ESC-50 0-5 dB, Model A -> Model B (relative)","-47.5 % (M4, greedy)",-47.4 %,yes,
+K4 B960_rev + 4-gram LM wer_test.clean_clean,2.97 %,2.97 %,yes,
+K4 B960_rev + 4-gram LM wer_test.other_clean,7.01 %,7.01 %,yes,
+K4 B960_rev + 4-gram LM wer_clean_pooled,4.99 %,4.99 %,yes,
+K4 B960_rev + 4-gram LM wer_noisy_pooled,9.16 %,9.16 %,yes,
+K4 B960_rev + 4-gram LM wer_esc50_0_5dB,11.75 %,11.75 %,yes,
+K6 detector (GBM) auroc,0.8923,0.8923,yes,retrained; tolerance 0.002
+K6 detector (GBM) recall_at_30pct,0.8655,0.8655,yes,retrained; tolerance 0.003
+K6 detector (GBM) ece,0.0060,0.0060,yes,retrained; tolerance 0.002
+"K1 app + glossary (API call, port 7870)","TALMASH, LADY VAVASOUR applied; ANIRUDDHA not heard",as reported,yes,
+working copy: git status,clean,"clean (only deployment/hf_space/, created separately for the Space)",yes,
+working copy: all 611 tracked files,sha256 before,identical,yes,
+"working copy: data/raw (66,121 files)",sizes + times before,identical,yes,

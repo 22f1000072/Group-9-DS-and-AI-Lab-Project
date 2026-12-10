@@ -6,7 +6,7 @@
 if [ -n "${G9_VENV:-}" ]; then source "$G9_VENV/bin/activate"; fi
 export G9_REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 export HF_HOME="${HF_HOME:-$G9_REPO/data/hf_home}"          # model/dataset cache stays inside data/ (git-ignored)
-# work offline once the wav2vec2 checkpoints are cached (scripts/download_data.py --models-only)
-if [ -d "$HF_HOME/hub/models--facebook--wav2vec2-base" ]; then export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1; fi
+# optional: work offline once all needed models are cached (set G9_HF_OFFLINE=1 before sourcing this file)
+if [ "${G9_HF_OFFLINE:-0}" = "1" ]; then export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1; fi
 export PYTHONPATH="$G9_REPO/src${PYTHONPATH:+:$PYTHONPATH}"
 export TOKENIZERS_PARALLELISM=false OMP_NUM_THREADS=1

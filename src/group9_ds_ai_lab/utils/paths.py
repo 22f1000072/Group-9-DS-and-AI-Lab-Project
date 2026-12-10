@@ -32,10 +32,12 @@ SAMPLE_RATE = 16000
 
 
 def setup_env() -> None:
-    """Point Hugging Face at the project cache and force offline mode."""
+    """Point Hugging Face at the project cache. Offline mode only on request (G9_HF_OFFLINE=1), so that a fresh
+    clone can download the published models; a model already in the cache is used either way."""
     os.environ.setdefault("HF_HOME", str(HF_HOME))
-    os.environ.setdefault("HF_HUB_OFFLINE", "1")
-    os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
+    if os.environ.get("G9_HF_OFFLINE") == "1":
+        os.environ.setdefault("HF_HUB_OFFLINE", "1")
+        os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
     os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 
 

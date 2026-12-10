@@ -1,0 +1,3 @@
+Loading weights:   0%|          | 0/213 [00:00<?, ?it/s]Loading weights: 100%|██████████| 213/213 [00:00<00:00, 13069.04it/s]
+[W1210 22:43:59.763400201 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 5240782848 bytes (free: 4503371776, total: 47667740672).
+4000 utts, 1352236 frames, 15s -> /home/user1/DSAI/verify_repro/Group-9-DS-and-AI-Lab-Project/data/processed/logits/verify_B960_rev

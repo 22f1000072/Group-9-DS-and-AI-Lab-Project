@@ -72,10 +72,11 @@ Details: [technical_doc.md §7](technical_doc.md#7-evaluation), the Milestone 4 
 | :---- | :---- |
 | Method | local deployment (Python virtual environment) on the group's GPU server or any Linux machine; reached in the browser |
 | Address | `http://127.0.0.1:7862` (web UI and Gradio HTTP API); on a remote server through an SSH tunnel |
-| Public access | optional temporary public link with `APP_SHARE=1` (temporary gradio.live link) |
+| **Online demo** | [https://huggingface.co/spaces/ChemYukti/clearscribe](https://huggingface.co/spaces/ChemYukti/clearscribe): Hugging Face Space hosted by Parashmani Datta; same model, decoded without the KenLM LM |
+| Temporary public link | optional, `APP_SHARE=1` (gradio.live) |
 | Container | `app/Dockerfile` (CPU image); not built on the project server, which gives no Docker permission |
 | Hardware | CPU only is enough (about 2 GB RAM); a GPU is used if available |
-| Why not a free cloud host | the KenLM build, the 2 GB memory footprint and the 1-minute LM load exceed the smallest free tiers, and the microphone needs HTTPS |
+| Full app online | not hosted yet: a Gradio or Docker Space on Hugging Face requires a PRO subscription; the evaluated results are for the full app |
 
 Setup in five commands: see the [README quick start](../README.md#quick-start). Using the app:
 [user_guide.md](user_guide.md). API: [api_doc.md](api_doc.md).

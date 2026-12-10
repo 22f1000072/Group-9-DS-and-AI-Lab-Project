@@ -16,7 +16,9 @@ No programming is needed once the app is running. To install and start it, see t
 
 ## Step 1: open the app
 
-Open **http://localhost:7862** (or the address you were given). The page looks like this:
+Open **http://localhost:7862** (or the address you were given). Without installing anything, you can also try the online
+demo at **https://huggingface.co/spaces/ChemYukti/clearscribe**: it has the same model and features, but no language model, so a few more words are wrong. The
+local app looks like this:
 
 ![The app before transcribing: glossary box, mode, options, live / upload tabs](images/app_start.png)
 

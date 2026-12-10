@@ -6,12 +6,13 @@ export PYTHONPATH := $(CURDIR)/src
 .PHONY: help install assets test example app quick data train evaluate evaluate_hf svarah glossary llm
 
 help:
-	@echo "make install   - install pinned packages (requirements.txt, pyctcdecode, app extras, pytest)"
+	@echo "make install   - install pinned packages (kenlm build, requirements.txt, pyctcdecode, app extras, pytest)"
 	@echo "make quick     - assets + tests + example transcription (no dataset, no GPU, ~5 min)"
 	@echo "make app       - start the final app on http://127.0.0.1:7862"
 	@echo "make data | train | evaluate | evaluate_hf | svarah | glossary | llm  - full pipeline stages"
 
 install:
+	PY=$(PY) bash scripts/install_kenlm.sh      # kenlm from source (Python 3.14 needs a regenerated kenlm.cpp)
 	$(PY) -m pip install -r requirements.txt
 	$(PY) -m pip install --no-deps pyctcdecode==0.5.0
 	$(PY) -m pip install --no-deps -r app/requirements.txt

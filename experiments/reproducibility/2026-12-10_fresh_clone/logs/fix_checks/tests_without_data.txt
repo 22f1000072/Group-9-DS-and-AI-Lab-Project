@@ -1,0 +1,4 @@
+s..s.................                                                    [100%]
+=========================== short test summary info ============================
+SKIPPED [2] tests/test_shapes.py:17: datasets not prepared (run scripts/download_data2.py and scripts/preprocess.py)
+19 passed, 2 skipped in 1.79s

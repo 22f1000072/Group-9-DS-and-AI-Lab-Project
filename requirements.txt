@@ -14,7 +14,7 @@
 #
 # kenlm (n-gram LM for beam search) is built from source: it needs a C++ compiler,
 # CMake and Boost headers; on Python 3.14, regenerate python/kenlm.cpp with
-# Cython before building.
+# Cython before building: run `bash scripts/install_kenlm.sh` first (make install does).
 # =============================================================================
 --extra-index-url https://download.pytorch.org/whl/cu130
 
