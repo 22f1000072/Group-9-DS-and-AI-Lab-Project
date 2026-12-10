@@ -1,0 +1,9 @@
+date: 2026-12-10 22:37:07 IST
+commit: e515a6d17793c27c869db74e51aeb5daeb9a899b (Merge pull request #1 from 22f1000072/live-app-glossary)
+os: Ubuntu 26.04.1 LTS, kernel 7.0.0-34-generic
+python: Python 3.14.4 (/home/user1/DSAI/verify_repro/venv/bin/python)
+cpu: 128 cores (nproc printed 1 because scripts/env.sh sets OMP_NUM_THREADS=1), INTEL(R) XEON(R) PLATINUM 8592+
+ram: 498 GB
+gpu: NVIDIA L40S, 46068 MiB, 595.91.07
+torch: 2.14.1+cu130 cuda 13.0 available True
+HF_HOME: /home/user1/DSAI/verify_repro/Group-9-DS-and-AI-Lab-Project/data/hf_home

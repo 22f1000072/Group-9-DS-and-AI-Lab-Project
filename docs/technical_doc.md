@@ -32,13 +32,15 @@ deployment and reproducibility. A short overview is in [overview.md](overview.md
 git clone <repository-url> Group-9-DS-and-AI-Lab-Project && cd Group-9-DS-and-AI-Lab-Project
 python3.14 -m venv ../venvs/group9-asr            # keep the venv OUTSIDE the repository
 source ../venvs/group9-asr/bin/activate
+bash scripts/install_kenlm.sh                     # kenlm from source with a regenerated kenlm.cpp (Python 3.14)
 python -m pip install -r requirements.txt          # exact versions of all M4/M5 runs (CUDA 13.0 wheels)
 python -m pip install --no-deps pyctcdecode==0.5.0 # declares numpy<2 but works with numpy 2.5.5
 python -m pip install --no-deps -r app/requirements.txt   # app extras: rapidfuzz, requests (+ their pins)
 ```
 
 * On a CPU-only machine, install `torch==2.14.1` from `https://download.pytorch.org/whl/cpu` first, then the remaining requirements, as in `app/Dockerfile`.
-* `kenlm` builds from source; on Python 3.14, regenerate `python/kenlm.cpp` with Cython first (noted in `requirements.txt`).
+* `kenlm` builds from source, and the `kenlm.cpp` in its source package does not compile on Python 3.14. `scripts/install_kenlm.sh` regenerates it with Cython and installs kenlm (about 45 s); `make install` runs it first. It needs a C++ compiler, CMake, Boost, zlib, bz2 and lzma headers (Debian/Ubuntu: `build-essential cmake libboost-program-options-dev libboost-system-dev libboost-thread-dev libboost-test-dev zlib1g-dev libbz2-dev liblzma-dev`).
+* All of the above is `make install`.
 
 ### 1.3 Dependencies
 
@@ -464,14 +466,14 @@ On 10 December 2026, a fresh copy of the repository was made in a new directory.
 * the example was transcribed;
 * the app started on a separate port and transcribed an uploaded file through its HTTP API.
 
-The existing Python environment (built from `requirements.txt`) was reused; installing a new one from scratch was not repeated. See §10 for the `kenlm` build.
+A second, complete run with a **new** environment and all evaluation steps is recorded in [REPRODUCIBILITY.md](../REPRODUCIBILITY.md) (32 of 32 checks matched).
 
 ### 8.5 Clean-setup results
 
 | Step | Result |
 | :---- | :---- |
 | `setup_assets.py` into an empty `data/` | 3-gram LM downloaded from OpenSLR 11, model from Hugging Face, detector found in git: **1 min 55 s** (454 MB) |
-| Unit tests (`novelty/…/tests`, `tests/`) | **19 passed, 2 failed**. The 2 failures are `tests/test_shapes.py::test_data_splits_no_overlap` and `::test_data_directory_structure`, which check that `data/splits/` and `data/processed/` exist, i.e. that the **datasets** have been downloaded (§4.2). All tests pass in the full working copy. On a fresh clone without data, run the glossary tests only. |
+| Unit tests (`novelty/…/tests`, `tests/`) | **19 passed, 2 skipped** without data (the 2 data checks in `tests/test_shapes.py` skip until the datasets are prepared); **21 passed** with the data |
 | `scripts/transcribe.py` on the example (34 s, white noise at 5 dB) | 8.4 s in total, including model loading; output below |
 | `app/app.py` + an upload through its HTTP API, glossary `Talmash, Lady Vavasour, Aniruddha` | app up after about 10 s; **TALMASH** (the model alone wrote HAMISH) and **LADY VAVASOUR** (model: VAVASOR) applied; ANIRUDDHA (not spoken) reported "not heard" |
 
@@ -481,7 +483,7 @@ Command-line output (flagged words in brackets), against the reference in `app/e
 
 Most errors are flagged: ACQUAINTED → PRINTED, FROM WHENCE → FULL LENGTH. HAMISH is the name the glossary fixes in the app.
 
-The independent verification by a team member is recorded in [REPRODUCIBILITY.md](../REPRODUCIBILITY.md).
+The verification run (fresh clone, new environment, 32 of 32 checks matching) is recorded in [REPRODUCIBILITY.md](../REPRODUCIBILITY.md).
 
 ---
 
@@ -548,6 +550,7 @@ This writes `out_example/librispeech_white_noise_5dB.{txt,srt,json}`. The TXT is
 | Item | Details |
 | :---- | :---- |
 | Method | **local** (virtual environment) on the project server, reached through an SSH tunnel; optional temporary public link (`APP_SHARE=1`) |
+| Online demo | [https://huggingface.co/spaces/ChemYukti/clearscribe](https://huggingface.co/spaces/ChemYukti/clearscribe) (Hugging Face Space, hosted by Parashmani Datta; same model, no KenLM LM) |
 | Ports / endpoints | 7862: the web UI and its Gradio API (`/upload_run`, `/live_chunk`, `/export`, …) |
 | Access | `ssh -N -L 7862:127.0.0.1:7862 <user>@<server>` → http://localhost:7862 (the microphone needs `localhost` or `https`) |
 | Docker | `app/Dockerfile` (CPU; `docker build -f app/Dockerfile -t g9-asr-final .` then `docker run -p 7862:7862 [--env-file …] g9-asr-final`). **Not built on the project server, which gives no Docker permission**; the tested route is §2 / §5. |
@@ -559,7 +562,7 @@ This writes `out_example/librispeech_white_noise_5dB.{txt,srt,json}`. The TXT is
 * **Memory:** the 3-gram LM (94 MB as ARPA) loads in about 1 minute at start-up. A KenLM binary would load faster.
 * **Free LLM tier:** 50 requests per day, and busy free models fail or slow down at times. The app falls back to no LLM.
 * **Microphone:** only works over `https` or `localhost`. A public deployment needs TLS, or `APP_SHARE=1` for a temporary link.
-* **Free hosting** (e.g. a CPU Hugging Face Space) was not used: the LM build and the 2 GB footprint exceed the smallest free tiers.
+* **Online demo:** https://huggingface.co/spaces/ChemYukti/clearscribe, a Hugging Face Space hosted by Parashmani Datta. It uses the same model but decodes without the KenLM language model, so its accuracy is that of the model alone; the evaluated results are for the full app. Hosting the full app as a Gradio or Docker Space requires a Hugging Face PRO subscription.
 
 ---
 
@@ -568,7 +571,7 @@ This writes `out_example/librispeech_white_noise_5dB.{txt,srt,json}`. The TXT is
 | Problem | Fix |
 | :---- | :---- |
 | `pip` fails or downgrades numpy because of pyctcdecode | install it separately: `pip install --no-deps pyctcdecode==0.5.0` |
-| `kenlm` does not build | install a C++ compiler, CMake, Boost headers (`libboost-*-dev`), zlib, bz2, lzma; on Python 3.14, regenerate `python/kenlm.cpp` with Cython |
+| `kenlm` does not build (`too few arguments to function _PyLong_AsByteArray`) | run `bash scripts/install_kenlm.sh` (regenerates `kenlm.cpp` with Cython); install a C++ compiler, CMake and the Boost, zlib, bz2, lzma headers first |
 | `FileNotFoundError: …3-gram.pruned.1e-7.arpa` | run `python app/setup_assets.py` (tries 4 OpenSLR mirrors) |
 | `ModuleNotFoundError: group9_ds_ai_lab` | run from the repository root with `export PYTHONPATH=$PWD/src` (or `source scripts/env.sh`) |
 | `ModuleNotFoundError: rapidfuzz` / `requests` | `pip install --no-deps -r app/requirements.txt` |
@@ -580,6 +583,7 @@ This writes `out_example/librispeech_white_noise_5dB.{txt,srt,json}`. The TXT is
 | "busy upstream (429)" / time-out | a free model's shared pool is busy: the app retries, then uses `LLM_FALLBACK`; or choose another `:free` model |
 | "free-tier limit … reached" | 50 free requests per day used: the app continues without the LLM; buy credit or wait a day |
 | Free model returns empty answers | reasoning models need reasoning off (done in `llm_correct.py`); otherwise choose a non-reasoning model |
+| `OSError: We couldn't connect to 'https://huggingface.co'` | offline mode is on: unset `HF_HUB_OFFLINE` / `G9_HF_OFFLINE` (the project only goes offline when `G9_HF_OFFLINE=1`) |
 | Hugging Face download blocked | download once elsewhere and set `APP_MODEL=/path/to/model` |
 
 ---
@@ -619,7 +623,7 @@ Group-9-DS-and-AI-Lab-Project/
 * **Glossary in noisy Indian speech.** Precision is lower (74–88 %); Suggest mode is the safer choice there.
 * **The LLM** helps only through the glossary with the free model we could use. Its other fixes are too unreliable to apply automatically, and free models are rate-limited and change over time.
 * **Privacy.** Free LLM endpoints may log prompts. The LLM is off by default, receives only flagged words of segments (no audio), and should stay off for confidential interviews unless a provider with suitable terms is configured.
-* **Deployment.** Docker was not built on the project server, and there is no public hosting with TLS yet.
+* **Deployment.** Docker was not built on the project server; the online demo runs without the LM, and the full app with the LM is not hosted publicly yet.
 * **Real interviews.** Evaluation still uses read speech with added noise.
 
 **Potential enhancements:**

@@ -1,0 +1,29 @@
+[22:37:09] STEP quick start
+[22:37:46] STEP quick exit 0
+[22:37:46] STEP preprocess start
+[22:39:47] STEP preprocess exit 0
+[22:39:47] STEP eval verify_B960_rev start
+[22:43:42] STEP eval verify_B960_rev exit 0
+[22:43:42] STEP eval verify_B_noisy start
+[22:43:46] STEP eval verify_B_noisy exit 1
+[22:43:46] STEP eval verify_A_clean start
+[22:43:49] STEP eval verify_A_clean exit 1
+[22:43:49] STEP logits dev start
+[22:44:09] STEP logits dev exit 0
+[22:44:09] STEP logits test start
+[22:48:01] STEP logits test exit 0
+[22:48:01] STEP lm4 dev start
+[22:48:47] STEP lm4 dev exit 0
+[22:48:47] STEP lm4 test start
+[22:50:11] STEP lm4 test exit 0
+[22:50:11] STEP detector start
+[22:50:33] STEP detector exit 0
+[22:50:33] STEP app start
+[22:50:44] STEP app exit 0
+[22:50:46] ALL STEPS DONE
+[22:50:47] COMPARE exit 0
+[22:50:49] STEP eval verify_B_noisy (HF_HUB_OFFLINE=0) start
+[22:55:10] STEP eval verify_B_noisy exit 0
+[22:55:10] STEP eval verify_A_clean (HF_HUB_OFFLINE=0) start
+[22:59:30] STEP eval verify_A_clean exit 0
+[22:59:31] COMPARE (final) exit 0

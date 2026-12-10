@@ -379,9 +379,10 @@ and leaves the rest as suggestions for the reviewer.
 ### 6.3 Deployment choice
 
 The app is deployed **locally** (a Python virtual environment on any Linux machine or the group's GPU server, reached in
-the browser, through an SSH tunnel when remote), with a temporary public link option and a CPU Dockerfile. A permanent
-free cloud deployment was not used: the KenLM C++ build, about 2 GB of memory and a one-minute LM load exceed the
-smallest free tiers, and the microphone requires HTTPS. On 4 CPU threads the app processes a minute of audio in about
+the browser, through an SSH tunnel when remote), with a temporary public link option and a CPU Dockerfile. An **online demo** runs on Hugging Face Spaces at
+https://huggingface.co/spaces/ChemYukti/clearscribe (hosted by Parashmani Datta): the same model without the KenLM language model, so its
+accuracy is that of the model alone; hosting the full app as a Gradio or Docker Space requires a Hugging Face PRO
+subscription. On 4 CPU threads the app processes a minute of audio in about
 15 s including the live preview.
 
 ### 6.4 Documentation and reproducibility
@@ -390,8 +391,10 @@ The repository has a README with quick start, results and deployment details; `d
 documentation, a user guide with screenshots, an API description with a real request and response, and licences;
 `scripts/run_pipeline.sh`, a single script that runs every stage in order (data, training, evaluation, novelty, app);
 pinned package versions; and `REPRODUCIBILITY.md` with the expected key results and the verification record. A fresh
-copy containing only the committed files was set up from the instructions: the model and LM downloaded, the tests
-passed except two that require the datasets, the example was transcribed and the app started.
+clone in a new environment, following only the documentation, reproduced every checked result exactly (32 of 32
+checks: the test grid byte for byte, all three published models in all 34 conditions, the LM results and the
+detector); the three issues it found (the kenlm build on Python 3.14, Hugging Face offline mode, two outdated tests)
+were fixed.
 
 ---
 
@@ -430,9 +433,9 @@ one click away from the evidence.
 * **Glossary evaluation:** glossaries were simulated from the references; precision falls to about 80 % on noisy
   Indian speech.
 * **LLM step:** one free model, 400 clips, a single run; free models change and are rate-limited.
-* **Resources:** one shared GPU limited the number of seeds and the size of the sweep; no permanent public hosting.
-* **Independent verification** of the full training pipeline by a teammate requires the 250 GB of data and about
-  30 GPU-hours; the quick checks and the evaluation with the published models are the practical verification path.
+* **Resources:** one shared GPU limited the number of seeds and the size of the sweep; the full app with the LM is not hosted publicly (the online demo runs without the LM).
+* **Verification scope:** the fresh-clone verification reproduced the evaluation with the published models; repeating
+  the full training needs the 250 GB of data and about 30 GPU-hours and was not repeated.
 
 ### 8.3 Future work
 
@@ -503,7 +506,7 @@ deployment and retraining are documented in `docs/technical_doc.md`; using the a
 | Name | Roll No. | Contribution |
 | :---- | :---- | :---- |
 | Gulshan Kumar | 22f1000072 | problem statement and repository; data pipeline, full-data preprocessing and EDA; training of all models and the sweep; evaluation, LM decoding, ROVER, detector, Indian-accent evaluation; glossary novelty, LLM step and the final app; documentation and reports |
-| Parashmani Datta | 21f2000987 | literature and references (M1); preprocessing skeleton, data quality and EDA (M2); O4 listening check (M5); review of reports and code (M4–M6) |
+| Parashmani Datta | 21f2000987 | literature and references (M1); preprocessing skeleton, data quality and EDA (M2); O4 listening check (M5); online demo on Hugging Face Spaces (M6); review of reports and code (M4–M6) |
 | Subhojit Saha | 21f1003945 | literature compilation (M1); data card, reproducibility documentation, splits and synthetic data (M2); review of reports and code (M4–M6) |
 
 The detailed log is in `WORKLOG.md`. All members have read this report and agree to its submission.

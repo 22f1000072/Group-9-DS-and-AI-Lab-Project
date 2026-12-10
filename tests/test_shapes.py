@@ -9,19 +9,25 @@ project_root = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(project_root))
 
 
+def _manifests():
+    """The split manifests written by scripts/preprocess.py; skip the data tests when the datasets are not prepared."""
+    import pytest
+    d = project_root / "data" / "processed" / "manifests"
+    if not (d / "train.csv").exists():
+        pytest.skip("datasets not prepared (run scripts/download_data2.py and scripts/preprocess.py)")
+    return d
+
+
 def test_data_splits_no_overlap():
-    """Test that train/valid/test splits have no overlap."""
-    import numpy as np
-    
-    # Check that splits are properly separated
-    splits_dir = project_root / "data" / "splits"
-    
-    # This is a structural test - verify splits directory exists
-    assert splits_dir.exists(), f"Splits directory not found: {splits_dir}"
-    
-    # Check that no audio ID appears in multiple splits
-    # This is a placeholder - actual overlap check would load the data
-    print("✓ Test: Data splits directory structure valid")
+    """Train, validation and test share no utterance and no speaker (LibriSpeech splits are speaker-disjoint)."""
+    import pandas as pd
+    d = _manifests()
+    parts = {n: pd.read_csv(d / f"{n}.csv", usecols=["audio_id", "speaker_id"]) for n in ("train", "valid", "test")}
+    names = list(parts)
+    for i, a in enumerate(names):
+        for b in names[i + 1:]:
+            assert not set(parts[a].audio_id) & set(parts[b].audio_id), f"utterances shared by {a} and {b}"
+            assert not set(parts[a].speaker_id) & set(parts[b].speaker_id), f"speakers shared by {a} and {b}"
 
 
 def test_config_files_exist():
@@ -59,16 +65,13 @@ def test_script_imports():
 
 
 def test_data_directory_structure():
-    """Test that data directory has expected subfolders."""
+    """After preprocessing, data/ holds the raw downloads and the processed manifests and noise banks."""
+    d = _manifests()
     data_dir = project_root / "data"
-    
-    expected_folders = ["raw", "processed", "splits"]
-    
-    for folder in expected_folders:
-        folder_path = data_dir / folder
-        assert folder_path.exists(), f"Expected data folder not found: {folder_path}"
-    
-    print("✓ Test: Data directory has expected subfolders")
+    for folder in ("raw", "processed", "processed/manifests", "processed/noise"):
+        assert (data_dir / folder).exists(), f"Expected data folder not found: {data_dir / folder}"
+    for f in ("test_conditions.csv", "valid_eval.csv", "qc_summary.json"):
+        assert (d / f).exists(), f"Expected manifest not found: {d / f}"
 
 
 def main():

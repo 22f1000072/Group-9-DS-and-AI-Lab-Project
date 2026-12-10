@@ -1,0 +1,26 @@
+Loading the LM will be faster if you build a binary file.
+Reading /home/user1/DSAI/verify_repro/Group-9-DS-and-AI-Lab-Project/data/raw/librispeech_lm/4-gram.arpa
+----5---10---15---20---25---30---35---40---45---50---55---60---65---70---75---80---85---90---95--100
+****************************************************************************************************
+LM 4-gram.arpa loaded in 41s
+{
+ "model": "verify_B960_rev_lm4",
+ "set": "dev",
+ "rows": 4000,
+ "decode_sec": 1.5614,
+ "decoder": "lm",
+ "lm": "4gram",
+ "alpha": 0.8,
+ "beta": 2.0,
+ "beam": 50,
+ "wer_validation.clean_clean": 0.0276,
+ "wer_validation.other_clean": 0.0641,
+ "wer_clean_pooled": 0.0447,
+ "wer_noisy_pooled": 0.0955,
+ "wer_white_0_5dB": 0.1716,
+ "wer_musan_music_0_5dB": 0.135,
+ "wer_musan_noise_0_5dB": 0.0877,
+ "wer_pink_0_5dB": 0.1345,
+ "word_auroc_conf_mean": 0.8603,
+ "word_auroc_conf_min": 0.8261
+}

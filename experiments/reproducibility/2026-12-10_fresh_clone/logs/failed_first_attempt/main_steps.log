@@ -1,0 +1,21 @@
+[22:01:17] STEP quick start
+[22:01:17] STEP quick exit 1
+[22:01:17] STEP preprocess start
+[22:01:17] STEP preprocess exit 1
+[22:01:17] STEP eval verify_B960_rev start
+[22:01:17] STEP eval verify_B960_rev exit 1
+[22:01:17] STEP eval verify_B_noisy start
+[22:01:17] STEP eval verify_B_noisy exit 1
+[22:01:17] STEP eval verify_A_clean start
+[22:01:17] STEP eval verify_A_clean exit 1
+[22:01:17] STEP logits dev start
+[22:01:18] STEP logits dev exit 1
+[22:01:18] STEP logits test start
+[22:01:18] STEP logits test exit 1
+[22:01:18] STEP lm4 dev start
+[22:01:18] STEP lm4 dev exit 1
+[22:01:18] STEP lm4 test start
+[22:01:18] STEP lm4 test exit 1
+[22:01:18] STEP detector start
+[22:01:18] STEP detector exit 1
+[22:01:18] STEP app start

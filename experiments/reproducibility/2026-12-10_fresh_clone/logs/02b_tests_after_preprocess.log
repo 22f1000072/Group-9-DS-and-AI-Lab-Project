@@ -1,0 +1,40 @@
+.................F..F                                                    [100%]
+=================================== FAILURES ===================================
+_________________________ test_data_splits_no_overlap __________________________
+
+    def test_data_splits_no_overlap():
+        """Test that train/valid/test splits have no overlap."""
+        import numpy as np
+    
+        # Check that splits are properly separated
+        splits_dir = project_root / "data" / "splits"
+    
+        # This is a structural test - verify splits directory exists
+>       assert splits_dir.exists(), f"Splits directory not found: {splits_dir}"
+E       AssertionError: Splits directory not found: /home/user1/DSAI/verify_repro/Group-9-DS-and-AI-Lab-Project/data/splits
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/home/user1/DSAI/verify_repro/Group-9-DS-and-AI-Lab-Project/data/splits').exists
+
+tests/test_shapes.py:20: AssertionError
+________________________ test_data_directory_structure _________________________
+
+    def test_data_directory_structure():
+        """Test that data directory has expected subfolders."""
+        data_dir = project_root / "data"
+    
+        expected_folders = ["raw", "processed", "splits"]
+    
+        for folder in expected_folders:
+            folder_path = data_dir / folder
+>           assert folder_path.exists(), f"Expected data folder not found: {folder_path}"
+E           AssertionError: Expected data folder not found: /home/user1/DSAI/verify_repro/Group-9-DS-and-AI-Lab-Project/data/splits
+E           assert False
+E            +  where False = exists()
+E            +    where exists = PosixPath('/home/user1/DSAI/verify_repro/Group-9-DS-and-AI-Lab-Project/data/splits').exists
+
+tests/test_shapes.py:69: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_shapes.py::test_data_splits_no_overlap - AssertionError: Sp...
+FAILED tests/test_shapes.py::test_data_directory_structure - AssertionError: ...
+2 failed, 19 passed in 1.75s
