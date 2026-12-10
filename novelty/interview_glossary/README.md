@@ -1,6 +1,8 @@
 # Novelty: live transcription assistant with an interview glossary (Group 9)
 
-The glossary **method** lives in this folder; the **app** that uses it is `app2/app_glossary.py` (built on this folder and the repository code) or `app1/app_glossary.py` (a self-contained copy). The app folders (`app1/`, `app2/`) are added to the repository separately; until then, the method and its evaluation in this folder can be used on their own. The project code (`src/group9_ds_ai_lab/`, the upload app in `deployment/app/`, the training and evaluation scripts) is used as is and not changed. **No retraining:** the app uses the trained model from Hugging Face (`kumargulshan/wav2vec2-base-ls960-noise-robust`), the project's 3-gram LM and word-error detector.
+The glossary **method (version 1)** lives in this folder. The project's app, `app/app.py`, uses it through version 2 (`novelty/interview_glossary_v2/`); the app's **Suggest** mode works like the original v1 app, and the v1 boosted transcript (B) is shown under *Glossary details*. The project code (`src/group9_ds_ai_lab/`, the training and evaluation scripts) is used as is and not changed. **No retraining:** the app uses the trained model from Hugging Face (`kumargulshan/wav2vec2-base-ls960-noise-robust`), the project's 3-gram LM and word-error detector.
+
+*The table below describes the original v1 app; its features are kept in `app/` (see [app/README.md](../../app/README.md)).*
 
 | Feature | How it works |
 |---|---|
@@ -20,8 +22,7 @@ The glossary **method** lives in this folder; the **app** that uses it is `app2/
 From the repository root, with the project venv:
 
 ```bash
-python app2/app_glossary.py      # http://127.0.0.1:7861  (uses this folder)
-python app1/app_glossary.py      # the same app, self-contained (see app1/README.md)
+python app/app.py                # http://127.0.0.1:7862  (choose "Suggest only" for the v1 behaviour)
 ```
 
 Optional environment variables:
@@ -44,8 +45,8 @@ ssh -L 7861:127.0.0.1:7861 user1@<server>
 |---|---|
 | `glossary_assistant.py` | `GlossaryAssistant`: extends the project's `Assistant` (not modified). Runs the model once, decodes transcript A (standard) and B (glossary boost), finds the suggestions. |
 | `glossary.py` | The glossary method: term clean-up, boosted beam search, diff and close-spelling candidates, audio check. |
-| `app2/app_glossary.py` (outside this folder) | The Gradio interface: live and upload tabs, glossary box, highlighted transcript, replay, editing, review queue, export. |
-| `app2/core/session.py` + `app2/glossary_ext/session.py` | The session logic, with no UI code: the audio buffer, segment cuts, transcription of each segment with context, the live preview (shared with the standard app), plus the glossary suggestions and accept / reject / undo. |
+| `app/app.py` (outside this folder) | The Gradio interface: live and upload tabs, glossary box, highlighted transcript, replay, editing, review queue, export. |
+| `app/core/session.py` + `app/glossary_ext/session.py` | The session logic, with no UI code: the audio buffer, segment cuts, transcription of each segment with context, the live preview (shared with the standard app), plus the glossary suggestions and accept / reject / undo. |
 | `glossary_eval.py` | The evaluation: glossary off vs on (results in `experiments/results/glossary/`). |
 | `tests/test_glossary.py` | Unit tests for the glossary and the app's session logic (run: `python -m pytest novelty/interview_glossary/tests`). |
 

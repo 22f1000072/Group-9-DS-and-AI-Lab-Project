@@ -7,18 +7,18 @@
   - **Official source:** https://www.openslr.org/resources/12
   - **Version:** 0.9.1 (train-clean-100, train-clean-360, train-other-500, dev-clean, dev-other, test-clean, test-other)
   - **Access date:** October 2026
-  - **License:** CC-BY-4.0 for language model data; audiobooks are public domain
+  - **License:** CC BY 4.0 (OpenSLR 12); the LibriSpeech language models (OpenSLR 11) are public domain
   - **Citation:** Panayotov et al., "LibriSpeech: An ASR Corpus Based on Public Domain Audio Books," ICASSP 2015.
 
 - **Noise augmentation datasets:**
   - **MUSAN:** https://www.openslr.org/17/
-    - **License:** CC-BY-4.0
-    - **Contents:** Music (~7 hours), Speech (~7 hours), Noise (~6 hours)
-    - **Use:** Noise augmentation for training (music, speech, environmental noise)
+    - **License:** CC BY 4.0
+    - **Contents (measured):** music 42.6 h (660 files), speech 60.5 h, noise 6.2 h (930 files)
+    - **Use:** noise and music for training augmentation (speech is not used: babble is out of scope)
   - **ESC-50:** https://github.com/karolpiczak/ESC-50
-    - **License:** CC-BY 4.0
+    - **License:** CC BY-NC 3.0 (non-commercial)
     - **Contents:** 2,000 five-second environmental recordings in 50 classes
-    - **Use:** Held-out test noise evaluation (brown noise variants)
+    - **Use:** held-out test noise only (never used in training or model selection)
 
 - **Synthetic noise:** White, pink, and brown noise generated programmatically at target SNR levels (0, 5, 10, 20 dB)
 

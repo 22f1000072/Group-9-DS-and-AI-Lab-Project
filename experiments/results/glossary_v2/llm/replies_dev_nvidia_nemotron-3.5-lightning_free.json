@@ -1,0 +1,522 @@
+[
+ {
+  "batch": 0,
+  "fixes": [
+   {
+    "seg": 0,
+    "i": 7,
+    "old": "EVALABLE",
+    "new": "EVILABLE",
+    "source": "alt"
+   },
+   {
+    "seg": 1,
+    "i": 4,
+    "old": "MEDUM",
+    "new": "",
+    "source": "delete"
+   },
+   {
+    "seg": 1,
+    "i": 18,
+    "old": "OR",
+    "new": "",
+    "source": "delete"
+   },
+   {
+    "seg": 2,
+    "i": 0,
+    "old": "OURE",
+    "new": "O'RE",
+    "source": "alt"
+   },
+   {
+    "seg": 3,
+    "i": 5,
+    "old": "WAS",
+    "new": "",
+    "source": "delete"
+   },
+   {
+    "seg": 3,
+    "i": 7,
+    "old": "COMPOSSIBLE",
+    "new": "COMPOSIBLE",
+    "source": "alt"
+   },
+   {
+    "seg": 4,
+    "i": 4,
+    "old": "LEGAL",
+    "new": "REGIONAL",
+    "source": "glossary"
+   },
+   {
+    "seg": 5,
+    "i": 8,
+    "old": "CULPITASANGITOM",
+    "new": "CULPITASANGITAM",
+    "source": "alt"
+   },
+   {
+    "seg": 6,
+    "i": 3,
+    "old": "HOCONCANGRAMMIN",
+    "new": "HOCONCANGRAMIN",
+    "source": "alt"
+   },
+   {
+    "seg": 6,
+    "i": 6,
+    "old": "BILLINGS",
+    "new": "BILLIN'S",
+    "source": "alt"
+   },
+   {
+    "seg": 7,
+    "i": 1,
+    "old": "PASS",
+    "new": "PAST",
+    "source": "alt"
+   },
+   {
+    "seg": 7,
+    "i": 2,
+    "old": "LAWS",
+    "new": "LOGS",
+    "source": "alt"
+   },
+   {
+    "seg": 8,
+    "i": 0,
+    "old": "FILTERAXCINITION",
+    "new": "FILTERAXINITION",
+    "source": "alt"
+   },
+   {
+    "seg": 8,
+    "i": 3,
+    "old": "SPUTNIGWAXIN",
+    "new": "",
+    "source": "delete"
+   },
+   {
+    "seg": 9,
+    "i": 4,
+    "old": "BICKERS",
+    "new": "PIKERS",
+    "source": "alt"
+   },
+   {
+    "seg": 9,
+    "i": 8,
+    "old": "GLOBILY",
+    "new": "",
+    "source": "delete"
+   },
+   {
+    "seg": 9,
+    "i": 9,
+    "old": "OR",
+    "new": "",
+    "source": "delete"
+   },
+   {
+    "seg": 10,
+    "i": 0,
+    "old": "GO",
+    "new": "G",
+    "source": "alt"
+   },
+   {
+    "seg": 11,
+    "i": 0,
+    "old": "ORONNITINALPAR",
+    "new": "OR RONNITINALPAR",
+    "source": "alt"
+   },
+   {
+    "seg": 12,
+    "i": 13,
+    "old": "ANGLO",
+    "new": "ANGELO",
+    "source": "alt"
+   },
+   {
+    "seg": 12,
+    "i": 17,
+    "old": "DEARFOUNDATION",
+    "new": "DIARFOUNDATION",
+    "source": "alt"
+   },
+   {
+    "seg": 13,
+    "i": 0,
+    "old": "SOTEP",
+    "new": "",
+    "source": "delete"
+   },
+   {
+    "seg": 13,
+    "i": 16,
+    "old": "WITH",
+    "new": "",
+    "source": "delete"
+   },
+   {
+    "seg": 13,
+    "i": 17,
+    "old": "MOBY",
+    "new": "",
+    "source": "delete"
+   },
+   {
+    "seg": 13,
+    "i": 23,
+    "old": "OR",
+    "new": "",
+    "source": "delete"
+   },
+   {
+    "seg": 13,
+    "i": 28,
+    "old": "ZILLAH",
+    "new": "ZITA",
+    "source": "alt"
+   },
+   {
+    "seg": 14,
+    "i": 0,
+    "old": "BACKLET",
+    "new": "BANGLED",
+    "source": "alt"
+   },
+   {
+    "seg": 15,
+    "i": 1,
+    "old": "AUTO",
+    "new": "",
+    "source": "delete"
+   },
+   {
+    "seg": 16,
+    "i": 1,
+    "old": "ALTER",
+    "new": "ALTAR",
+    "source": "alt"
+   },
+   {
+    "seg": 17,
+    "i": 0,
+    "old": "IN",
+    "new": "AN",
+    "source": "alt"
+   },
+   {
+    "seg": 17,
+    "i": 1,
+    "old": "SHA",
+    "new": "CHA",
+    "source": "alt"
+   },
+   {
+    "seg": 18,
+    "i": 1,
+    "old": "USE",
+    "new": "",
+    "source": "delete"
+   },
+   {
+    "seg": 18,
+    "i": 3,
+    "old": "OUR",
+    "new": "OR",
+    "source": "alt"
+   },
+   {
+    "seg": 18,
+    "i": 6,
+    "old": "AND",
+    "new": "",
+    "source": "delete"
+   },
+   {
+    "seg": 18,
+    "i": 7,
+    "old": "TIE",
+    "new": "TIER",
+    "source": "alt"
+   },
+   {
+    "seg": 19,
+    "i": 1,
+    "old": "ROLL",
+    "new": "ROLE",
+    "source": "alt"
+   },
+   {
+    "seg": 19,
+    "i": 2,
+    "old": "OR",
+    "new": "",
+    "source": "delete"
+   }
+  ],
+  "status": "ok (nvidia/nemotron-3.5-lightning:free, 10.3 s)",
+  "seconds": 10.3,
+  "reply": "{\n  \"fixes\": [\n    {\"seg\": 0, \"i\": 7, \"new\": \"EVILABLE\", \"source\": \"alt\"},\n    {\"seg\": 1, \"i\": 4, \"new\": \"\", \"source\": \"glossary\"},\n    {\"seg\": 1, \"i\": 18, \"new\": \"\", \"source\": \"glossary\"},\n    {\"seg\": 2, \"i\": 0, \"new\": \"O'RE\", \"source\": \"alt\"},\n    {\"seg\": 3, \"i\": 5, \"new\": \"\", \"source\": \"glossary\"},\n    {\"seg\": 3, \"i\": 7, \"new\": \"COMPOSIBLE\", \"source\": \"alt\"},\n    {\"seg\": 4, \"i\": 4, \"new\": \"REGIONAL\", \"source\": \"glossary\"},\n    {\"seg\": 5, \"i\": 4, \"new\": \"MONOTREMESANGITAM\", \"source\": \"glossary\"},\n    {\"seg\": 5, \"i\": 8, \"new\": \"CULPITASANGITAM\", \"source\": \"glossary\"},\n    {\"seg\": 6, \"i\": 3, \"new\": \"HOCONCANGRAMIN\", \"source\": \"alt\"},\n    {\"seg\": 6, \"i\": 6, \"new\": \"BILLIN'S\", \"source\": \"alt\"},\n    {\"seg\": 7, \"i\": 1, \"new\": \"PAST\", \"source\": \"alt\"},\n    {\"seg\": 7, \"i\": 2, \"new\": \"LOGS\", \"source\": \"alt\"},\n    {\"seg\": 8, \"i\": 0, \"new\": \"FILTERAXINITION\", \"source\": \"alt\"},\n    {\"seg\": 8, \"i\": 3, \"new\": \"\", \"source\": \"glossary\"},\n    {\"seg\": 9, \"i\": 4, \"new\": \"PIKERS\", \"source\": \"alt\"},\n    {\"seg\": 9, \"i\": 8, \"new\": \"\", \"source\": \"glossary\"},\n    {\"seg\": 9, \"i\": 9, \"new\": \"\", \"source\": \"glossary\"},\n    {\"seg\": 10, \"i\": 0, \"new\": \"G\", \"source\": \"free\"},\n    {\"seg\": 11, \"i\": 0, \"new\": \"OR RONNITINALPAR\", \"source\": \"alt\"},\n    {\"seg\": 12, \"i\": 13, \"new\": \"ANGELO\", \"source\": \"alt\"},\n    {\"seg\": 12, \"i\": 17, \"new\": \"DIARFOUNDATION\", \"source\": \"alt\"},\n    {\"seg\": 13, \"i\": 0, \"new\": \"\", \"source\": \"glossary\"},\n    {\"seg\": 13, \"i\": 16, \"new\": \"\", \"source\": \"glossary\"},\n    {\"seg\": 13, \"i\": 17, \"new\": \"\", \"source\": \"glossary\"},\n    {\"seg\": 13, \"i\": 23, \"new\": \"\", \"source\": \"glossary\"},\n    {\"seg\": 13, \"i\": 28, \"new\": \"ZITA\", \"source\": \"alt\"},\n    {\"seg\": 14, \"i\": 0, \"new\": \"BANGLED\", \"source\": \"alt\"},\n    {\"seg\": 15, \"i\": 1, \"new\": \"\", \"source\": \"glossary\"},\n    {\"seg\": 16, \"i\": 1, \"new\": \"ALTAR\", \"source\": \"alt\"},\n    {\"seg\": 17, \"i\": 0, \"new\": \"AN\", \"source\": \"glossary\"},\n    {\"seg\": 17, \"i\": 1, \"new\": \"CHA\", \"source\": \"glossary\"},\n    {\"seg\": 18, \"i\": 1, \"new\": \"\", \"source\": \"glossary\"},\n    {\"seg\": 18, \"i\": 3, \"new\": \"OR\", \"source\": \"alt\"},\n    {\"seg\": 18, \"i\": 6, \"new\": \"\", \"source\": \"glossary\"},\n    {\"seg\": 18, \"i\": 7, \"new\": \"TIER\", \"source\": \"alt\"},\n    {\"seg\": 19, \"i\": 1, \"new\": \"ROLE\", \"source\": \"alt\"},\n    {\"seg\": 19, \"i\": 2, \"new\": \"\", \"source\": \"glossary\"}\n  ]\n}"
+ },
+ {
+  "batch": 20,
+  "fixes": [
+   {
+    "seg": 20,
+    "i": 0,
+    "old": "EDUCASON",
+    "new": "I",
+    "source": "free"
+   },
+   {
+    "seg": 20,
+    "i": 3,
+    "old": "BOBARTIRIDUXON",
+    "new": "",
+    "source": "delete"
+   },
+   {
+    "seg": 20,
+    "i": 5,
+    "old": "AMPARMENT",
+    "new": "EMPORIUM",
+    "source": "free"
+   },
+   {
+    "seg": 21,
+    "i": 0,
+    "old": "I",
+    "new": "THE",
+    "source": "alt"
+   },
+   {
+    "seg": 22,
+    "i": 2,
+    "old": "TO",
+    "new": "",
+    "source": "delete"
+   },
+   {
+    "seg": 22,
+    "i": 6,
+    "old": "A",
+    "new": "AT",
+    "source": "alt"
+   },
+   {
+    "seg": 22,
+    "i": 7,
+    "old": "TATIAGNIDUSTI",
+    "new": "TATIAGNIDUST",
+    "source": "alt"
+   },
+   {
+    "seg": 23,
+    "i": 9,
+    "old": "PARIANUMBER",
+    "new": "PARANUMBER",
+    "source": "alt"
+   },
+   {
+    "seg": 24,
+    "i": 10,
+    "old": "KARELA",
+    "new": "KERELA",
+    "source": "alt"
+   },
+   {
+    "seg": 25,
+    "i": 0,
+    "old": "GOD",
+    "new": "GOT",
+    "source": "alt"
+   },
+   {
+    "seg": 25,
+    "i": 1,
+    "old": "SUFFIT",
+    "new": "SOFIT",
+    "source": "glossary"
+   },
+   {
+    "seg": 25,
+    "i": 4,
+    "old": "ATION",
+    "new": "ASIAN",
+    "source": "alt"
+   },
+   {
+    "seg": 26,
+    "i": 8,
+    "old": "FONS",
+    "new": "PHONES",
+    "source": "alt"
+   },
+   {
+    "seg": 26,
+    "i": 16,
+    "old": "POT",
+    "new": "PORT",
+    "source": "alt"
+   },
+   {
+    "seg": 27,
+    "i": 4,
+    "old": "B",
+    "new": "P",
+    "source": "alt"
+   },
+   {
+    "seg": 27,
+    "i": 5,
+    "old": "A",
+    "new": "AY",
+    "source": "alt"
+   },
+   {
+    "seg": 28,
+    "i": 6,
+    "old": "CANE",
+    "new": "CAN",
+    "source": "alt"
+   },
+   {
+    "seg": 29,
+    "i": 4,
+    "old": "SPODNICVEXIN",
+    "new": "SPUTNIK VEXIN",
+    "source": "glossary"
+   },
+   {
+    "seg": 29,
+    "i": 6,
+    "old": "ETIAGOLD",
+    "new": "ADIAGOLD",
+    "source": "alt"
+   },
+   {
+    "seg": 29,
+    "i": 12,
+    "old": "ZERO",
+    "new": "ERO",
+    "source": "alt"
+   },
+   {
+    "seg": 30,
+    "i": 0,
+    "old": "A",
+    "new": "O",
+    "source": "alt"
+   },
+   {
+    "seg": 31,
+    "i": 5,
+    "old": "PISA",
+    "new": "PETER",
+    "source": "alt"
+   },
+   {
+    "seg": 31,
+    "i": 6,
+    "old": "ITEMS",
+    "new": "ATOMS",
+    "source": "alt"
+   },
+   {
+    "seg": 33,
+    "i": 7,
+    "old": "APARTNEDOLL",
+    "new": "APARTNEA DOLL",
+    "source": "free"
+   },
+   {
+    "seg": 33,
+    "i": 8,
+    "old": "AVALGOONTERIS",
+    "new": "AVELGOONTERIS",
+    "source": "alt"
+   },
+   {
+    "seg": 33,
+    "i": 9,
+    "old": "BIGRE",
+    "new": "BITHRI",
+    "source": "alt"
+   },
+   {
+    "seg": 34,
+    "i": 0,
+    "old": "BY",
+    "new": "MY",
+    "source": "alt"
+   },
+   {
+    "seg": 34,
+    "i": 7,
+    "old": "HE",
+    "new": "THE",
+    "source": "alt"
+   },
+   {
+    "seg": 35,
+    "i": 5,
+    "old": "NICE",
+    "new": "NICHE",
+    "source": "alt"
+   },
+   {
+    "seg": 36,
+    "i": 0,
+    "old": "CALLING",
+    "new": "CALLIN",
+    "source": "alt"
+   },
+   {
+    "seg": 36,
+    "i": 1,
+    "old": "TO",
+    "new": "DO",
+    "source": "alt"
+   },
+   {
+    "seg": 36,
+    "i": 6,
+    "old": "SUSETTE",
+    "new": "SUICIDE TE",
+    "source": "alt"
+   },
+   {
+    "seg": 37,
+    "i": 1,
+    "old": "HAVE",
+    "new": "",
+    "source": "delete"
+   },
+   {
+    "seg": 38,
+    "i": 5,
+    "old": "AVERY",
+    "new": "AVER",
+    "source": "alt"
+   },
+   {
+    "seg": 39,
+    "i": 0,
+    "old": "AL",
+    "new": "ALL",
+    "source": "alt"
+   }
+  ],
+  "status": "ok (nvidia/nemotron-3.5-lightning:free, 14.1 s)",
+  "seconds": 14.1,
+  "reply": "{\n  \"fixes\": [\n    {\"seg\": 20, \"i\": 0, \"new\": \"I\", \"source\": \"alt\"},\n    {\"seg\": 20, \"i\": 3, \"new\": \"\", \"source\": \"alt\"},\n    {\"seg\": 20, \"i\": 5, \"new\": \"EMPORIUM\", \"source\": \"glossary\"},\n    {\"seg\": 21, \"i\": 0, \"new\": \"THE\", \"source\": \"alt\"},\n    {\"seg\": 22, \"i\": 2, \"new\": \"\", \"source\": \"alt\"},\n    {\"seg\": 22, \"i\": 6, \"new\": \"AT\", \"source\": \"alt\"},\n    {\"seg\": 22, \"i\": 7, \"new\": \"TATIAGNIDUST\", \"source\": \"alt\"},\n    {\"seg\": 23, \"i\": 3, \"new\": \"EJECT\", \"source\": \"alt\"},\n    {\"seg\": 23, \"i\": 9, \"new\": \"PARANUMBER\", \"source\": \"glossary\"},\n    {\"seg\": 24, \"i\": 8, \"new\": \"WIN\", \"source\": \"alt\"},\n    {\"seg\": 24, \"i\": 9, \"new\": \"AT\", \"source\": \"alt\"},\n    {\"seg\": 24, \"i\": 10, \"new\": \"KERELA\", \"source\": \"glossary\"},\n    {\"seg\": 25, \"i\": 0, \"new\": \"GOT\", \"source\": \"alt\"},\n    {\"seg\": 25, \"i\": 1, \"new\": \"SOFIT\", \"source\": \"glossary\"},\n    {\"seg\": 25, \"i\": 4, \"new\": \"ASIAN\", \"source\": \"glossary\"},\n    {\"seg\": 26, \"i\": 8, \"new\": \"PHONES\", \"source\": \"alt\"},\n    {\"seg\": 26, \"i\": 16, \"new\": \"PORT\", \"source\": \"alt\"},\n    {\"seg\": 27, \"i\": 4, \"new\": \"P\", \"source\": \"alt\"},\n    {\"seg\": 27, \"i\": 5, \"new\": \"AY\", \"source\": \"alt\"},\n    {\"seg\": 28, \"i\": 6, \"new\": \"CAN\", \"source\": \"alt\"},\n    {\"seg\": 29, \"i\": 4, \"new\": \"SPUTNIK VEXIN\", \"source\": \"glossary\"},\n    {\"seg\": 29, \"i\": 6, \"new\": \"ADIAGOLD\", \"source\": \"alt\"},\n    {\"seg\": 29, \"i\": 12, \"new\": \"ERO\", \"source\": \"alt\"},\n    {\"seg\": 30, \"i\": 0, \"new\": \"O\", \"source\": \"alt\"},\n    {\"seg\": 31, \"i\": 5, \"new\": \"PETER\", \"source\": \"alt\"},\n    {\"seg\": 31, \"i\": 6, \"new\": \"ATOMS\", \"source\": \"alt\"},\n    {\"seg\": 33, \"i\": 6, \"new\": \"KIRTAN\", \"source\": \"alt\"},\n    {\"seg\": 33, \"i\": 7, \"new\": \"APARTNEA DOLL\", \"source\": \"alt\"},\n    {\"seg\": 33, \"i\": 8, \"new\": \"AVELGOONTERIS\", \"source\": \"glossary\"},\n    {\"seg\": 33, \"i\": 9, \"new\": \"BITHRI\", \"source\": \"glossary\"},\n    {\"seg\": 34, \"i\": 0, \"new\": \"MY\", \"source\": \"alt\"},\n    {\"seg\": 34, \"i\": 7, \"new\": \"THE\", \"source\": \"alt\"},\n    {\"seg\": 35, \"i\": 5, \"new\": \"NICHE\", \"source\": \"glossary\"},\n    {\"seg\": 36, \"i\": 0, \"new\": \"CALLIN\", \"source\": \"alt\"},\n    {\"seg\": 36, \"i\": 1, \"new\": \"DO\", \"source\": \"alt\"},\n    {\"seg\": 36, \"i\": 6, \"new\": \"SUICIDE TE\", \"source\": \"alt\"},\n    {\"seg\": 37, \"i\": 1, \"new\": \"-\", \"source\": \"alt\"},\n    {\"seg\": 38, \"i\": 5, \"new\": \"AVER\", \"source\": \"alt\"},\n    {\"seg\": 39, \"i\": 0, \"new\": \"ALL\", \"source\": \"alt\"}\n  ]\n}"
+ }
+]

@@ -80,4 +80,4 @@ All AI-generated fixes, configurations and recommendations incorporated into the
 |---|---|---|
 | Gulshan Kumar | 22f1000072 | G.K|
 | Parashmani Datta | 21f2000987 | P.D|
-| Subhajit Saha | 21f1003945 | S.S|
+| Subhojit Saha | 21f1003945 | S.S|

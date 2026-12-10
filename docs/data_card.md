@@ -6,12 +6,12 @@
   - **Type:** Read English speech, 960 hours of audiobooks
   - **Purpose:** Speech recognition training, validation, and testing
   - **Version:** 0.9.1 (2015 release)
-  - **License:** CC-BY-4.0 for language model data; audiobooks in public domain
+  - **License:** CC BY 4.0 (openslr.org/12); the LibriSpeech language models (openslr.org/11) are public domain
   - **Related papers:** Panayotov et al., ICASSP 2015
 
 - **Noise augmentation sources:**
-  - **MUSAN:** Music, speech, and noise corpora (CC-0 license)
-  - **ESC-50:** Environmental sound classification (CC-BY 4.0)
+  - **MUSAN:** Music, speech, and noise corpora (CC BY 4.0, openslr.org/17)
+  - **ESC-50:** Environmental sound classification (CC BY-NC 3.0; held-out test noise only)
   - **Synthetic noise:** White, pink, and brown noise generated at target SNR levels
 
 - **Overall project goal:** Build a noise-robust ASR system with word-level error detection and a transcription assistant UI

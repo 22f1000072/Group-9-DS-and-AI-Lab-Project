@@ -1,0 +1,10 @@
+# The app needs the repository requirements (../requirements.txt, plus pyctcdecode with --no-deps) and these extras.
+# Exact versions used on the project server (Python 3.14):
+rapidfuzz==3.14.6            # glossary: close-spelling distances
+requests==2.34.2             # optional LLM step (OpenRouter HTTP API)
+urllib3==2.8.0
+idna==3.20
+certifi==2026.10.23
+charset-normalizer==3.5.2
+# optional, only for LLM_PROVIDER=anthropic:
+# anthropic

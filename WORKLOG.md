@@ -2,6 +2,20 @@
 
 Record contributions at each milestone or project week.
 
+## Contributions by milestone
+
+| Milestone | Gulshan Kumar (G.K.) | Parashmani Datta (P.D.) | Subhojit Saha (S.S.) |
+| :---- | :---- | :---- | :---- |
+| M1 Problem and literature | problem statement, repository, draft and submission | literature and references, draft finalisation | literature compilation |
+| M2 Dataset | download pipeline, dataset sources | preprocessing skeleton, data quality and EDA | data card, reproducibility doc, splits and synthetic data |
+| M3 Architecture | see the Milestone 3 report | see the Milestone 3 report | see the Milestone 3 report |
+| M4 Training | full-data preprocessing, EDA, training of all models, sweep, report | report review, code review | report review, code review |
+| M5 Evaluation | evaluation code, LM, ROVER, detector, Indian-accent evaluation, report | O4 listening check, report review, code review | report review, code review |
+| M6 Deployment and novelty | glossary v2, LLM step, final app, documentation, reports | report review, code review | report review, code review |
+| Reproducibility verification (M6) | pre-check on a fresh copy | see REPRODUCIBILITY.md | see REPRODUCIBILITY.md |
+
+## Detailed log
+
 | Date / week | Member | Contribution | Evidence / link |
 | --- | --- | --- | --- |
 | 15/10/2026 | Gulshan Kumar | Problem statement submission | milestones/M1_problem_literature/ |
@@ -37,6 +51,13 @@ Record contributions at each milestone or project week.
 | 26/11/2026 | Parashmani Datta | O4 listening check of the 50 sampled replay clips (46/50 heard); Milestone 5 report review and code review | milestones/M5_evaluation/replay_check/sample_flags_PD.csv, src/group9_ds_ai_lab/evaluation/, scripts/m5_evaluate.py, scripts/svarah_evaluate.py |
 | 26/11/2026 | Subhojit Saha | Milestone 5 report review and code review | milestones/M5_evaluation/Milestone5_Group9_Evaluation_Report.md, src/group9_ds_ai_lab/evaluation/, scripts/m5_evaluate.py, scripts/svarah_evaluate.py |
 | 26/11/2026 | All members | Review and sign-off of Milestone 5 report | milestones/M5_evaluation/Milestone5_Group9_Evaluation_Report.md |
+| 27/11–09/12/2026 | Gulshan Kumar | Interview glossary v2 (novelty): apply mode, spelling variants, acronyms, spotting of merged words; dev grid and held-out test evaluation on LibriSpeech and Svarah | novelty/interview_glossary_v2/, experiments/results/glossary_v2/ |
+| 09/12/2026 | Gulshan Kumar | Optional LLM correction step (OpenRouter free models) and its evaluation | novelty/interview_glossary_v2/llm_correct.py, llm_eval.py, experiments/results/glossary_v2/llm/ |
+| 09/12–10/12/2026 | Gulshan Kumar | Final app (app/, developed as app3): glossary v2, word-wise review, LLM jobs, export; Dockerfile; clean-setup check | app/, milestones/M6_deployment/ |
+| 10/12/2026 | Gulshan Kumar | Milestone 6 documentation: README, docs/ (overview, technical doc, user guide, API, licences), REPRODUCIBILITY.md, run_pipeline.sh, Makefile; Milestone 6 report; final project report | README.md, docs/, REPRODUCIBILITY.md, scripts/run_pipeline.sh, final/ |
+| 10/12/2026 | Parashmani Datta | Milestone 6 report review and code review (glossary v2, app) | milestones/M6_deployment/, novelty/interview_glossary_v2/, app/ |
+| 10/12/2026 | Subhojit Saha | Milestone 6 report review and code review (glossary v2, app) | milestones/M6_deployment/, novelty/interview_glossary_v2/, app/ |
+| 10/12/2026 | All members | Review and sign-off of Milestone 6 and the final report | milestones/M6_deployment/, final/ |
 
 ---
 **Acknowledgement:**
@@ -54,3 +75,4 @@ Milestone 1 submission was completed on October 22, 2026.
 Milestone 2 submission is completed on October 29, 2026.
 Milestone 4 submission is completed on November 19, 2026.
 Milestone 5 submission is completed on November 26, 2026.
+Milestone 6 and the final report are submitted on December 10, 2026.

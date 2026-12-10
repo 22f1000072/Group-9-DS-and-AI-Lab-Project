@@ -1,0 +1,7 @@
+data,model,policy,clips,flags,wer_off_%,wer_llm_%,fixes,fixes_right_%,fixes_wrong_%,free_fixes
+dev,nvidia_nemotron-3.5-lightning_free,all,40,85,45.08,44.04,72,16.67,9.72,3
+dev,nvidia_nemotron-3.5-lightning_free,glossary_only,40,85,45.08,44.3,3,100.0,0.0,0
+librispeech_test_esc50_5_dB,nvidia_nemotron-3.5-lightning_free,all,200,417,15.81,17.68,317,12.62,35.65,13
+librispeech_test_esc50_5_dB,nvidia_nemotron-3.5-lightning_free,glossary_only,200,417,15.81,15.66,6,100.0,0.0,0
+svarah_test_clean,nvidia_nemotron-3.5-lightning_free,all,200,484,38.01,38.13,319,13.17,13.48,17
+svarah_test_clean,nvidia_nemotron-3.5-lightning_free,glossary_only,200,484,38.01,37.69,8,100.0,0.0,0
