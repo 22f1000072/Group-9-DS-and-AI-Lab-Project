@@ -1,0 +1,38 @@
+{
+  "settings": {
+    "v1": {
+      "max_cost": 4.0,
+      "near_dist": 0.1,
+      "near_cost": 16.0
+    },
+    "v2": {
+      "max_cost": 4.0,
+      "near_dist": 0.1,
+      "near_cost": 16.0,
+      "spot_margin": Infinity,
+      "spot_dist": 0.0,
+      "use_spot": false
+    }
+  },
+  "rule": "among settings with unspoken-term rate <= 0.1 %, suggestion precision >= 95 % and WER <= off on BOTH dev sets (LibriSpeech dev, Svarah dev speakers): the highest mean spoken-term accuracy; within 1 pt of it, the highest mean precision (rule fixed before running the grid, same as v1)",
+  "librispeech": {
+    "spoken_acc_gain_v2_vs_off_CI": [
+      22.7,
+      25.03
+    ],
+    "spoken_acc_gain_v2_vs_v1_CI": [
+      0.0,
+      0.0
+    ]
+  },
+  "svarah": {
+    "spoken_acc_gain_v2_vs_off_CI": [
+      28.67,
+      30.96
+    ],
+    "spoken_acc_gain_v2_vs_v1_CI": [
+      0.0,
+      0.0
+    ]
+  }
+}

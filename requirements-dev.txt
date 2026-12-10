@@ -1,0 +1,5 @@
+# Test tools (not needed to run the app). Exact versions used on the project server (Python 3.14):
+#   python -m pip install -r requirements-dev.txt
+pytest==9.2.0
+pluggy==1.7.0
+iniconfig==2.3.1

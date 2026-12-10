@@ -28,3 +28,4 @@ experiments/runs/*/last/
 # Large generated outputs (per-utterance predictions, logs); summaries/metrics CSV+JSON are kept
 
 experiments/results/**/*.parquet
+out_example/

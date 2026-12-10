@@ -1,0 +1,38 @@
+{
+  "settings": {
+    "v1": {
+      "max_cost": 4.0,
+      "near_dist": 0.1,
+      "near_cost": 16.0
+    },
+    "v2": {
+      "max_cost": 4.0,
+      "near_dist": 0.1,
+      "near_cost": 16.0,
+      "spot_margin": 1.0,
+      "spot_dist": 0.3,
+      "use_spot": true
+    }
+  },
+  "rule": "exploratory: {'spot_margin': 1.0, 'spot_dist': 0.3, 'use_spot': True}",
+  "librispeech": {
+    "spoken_acc_gain_v2_vs_off_CI": [
+      23.34,
+      25.72
+    ],
+    "spoken_acc_gain_v2_vs_v1_CI": [
+      0.5,
+      0.84
+    ]
+  },
+  "svarah": {
+    "spoken_acc_gain_v2_vs_off_CI": [
+      30.34,
+      32.75
+    ],
+    "spoken_acc_gain_v2_vs_v1_CI": [
+      1.48,
+      2.0
+    ]
+  }
+}

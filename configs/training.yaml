@@ -1,3 +1,5 @@
+# M2 template, NOT used by training or evaluation. The settings actually used are in configs/train_<run>.yaml
+# (resolved values per run: experiments/runs/<run>/config.json). Kept because tests/test_shapes.py checks the layout.
 # Training configuration for DSAI Lab Project
 
 training:

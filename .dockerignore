@@ -1,0 +1,20 @@
+# Keep the Docker build context small and free of secrets
+.git
+**/__pycache__
+**/*.pyc
+.env
+*.env
+data/
+experiments/runs/*/best/
+experiments/runs/*/last/
+experiments/checkpoints/
+experiments/logs/
+**/*.parquet
+**/*.npz
+ai_work/
+docs/*.pptx
+docs/*.pdf
+docs/augmentation_demo*
+milestones/**/audio_examples/
+notebooks/
+out_example/

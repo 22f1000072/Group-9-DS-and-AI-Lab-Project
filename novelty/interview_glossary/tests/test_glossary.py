@@ -1,4 +1,4 @@
-"""Unit tests for the interview glossary and the glossary app's session logic (app2/; no model needed)."""
+"""Unit tests for the interview glossary and the app's glossary session logic (app/; no model needed)."""
 import sys
 from pathlib import Path
 
@@ -8,7 +8,7 @@ HERE = Path(__file__).resolve().parents[1]  # novelty/interview_glossary
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(ROOT / "app2"))  # the glossary app: app2/core + app2/glossary_ext
+sys.path.insert(0, str(ROOT / "app"))  # the app: app/core + app/glossary_ext
 
 import glossary as G  # noqa: E402
 from group9_ds_ai_lab.data.text import VOCAB  # noqa: E402
@@ -17,9 +17,9 @@ def _session():
     """The app's session API: core/session.py plus the glossary additions in glossary_ext/session.py."""
     from types import SimpleNamespace
 
-    if not (ROOT / "app2" / "glossary_ext").is_dir():  # the app folders are committed separately
+    if not (ROOT / "app" / "glossary_ext").is_dir():
         import pytest
-        pytest.skip("app2/ (the glossary app) is not in this checkout")
+        pytest.skip("app/ is not in this checkout")
     from core import session as core_ss
     from glossary_ext import session as gloss_ss
     names = {**{k: getattr(core_ss, k) for k in dir(core_ss) if not k.startswith("__")},
